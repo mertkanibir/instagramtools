@@ -1,7 +1,8 @@
 {
-  "name": "instagram-tools",
+  "name": "instagramtools",
   "version": "1.0.0",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "description": "Compare followers, review pending requests and search synced contacts from an Instagram export in your browser.",
   "engines": {

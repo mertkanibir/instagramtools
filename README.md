@@ -134,4 +134,8 @@ Include your browser version, file format, steps to reproduce, expected result a
 
 Publish only the contents of `dist/` on a static host you trust. There is no build step or application backend. Configure access on the host and keep personal exports outside the served directory.
 
-JSZip is bundled under its [upstream license](dist/vendor/JSZIP-LICENSE.md). Run `npm run vendor` after an intentional JSZip dependency update to refresh the bundle and license together.
+Run `npm run vendor` after an intentional JSZip dependency update to refresh the bundle and license together.
+
+## License
+
+Instagram Tools is available under the [MIT License](LICENSE). The bundled copy of JSZip retains its [upstream license](dist/vendor/JSZIP-LICENSE.md).
