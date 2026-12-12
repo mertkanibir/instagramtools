@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#090b12" />
+  <meta name="description" content="Review Instagram followers, following, requests, and synced contacts privately in your browser." />
+  <title>Instagram Tools — Connection Check</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M7.2 12.1c0-2.65 2.15-4.8 4.8-4.8s4.8 2.15 4.8 4.8v4.7H7.2v-4.7Z" stroke="currentColor" stroke-width="1.8"/><path d="M9.3 7.7 7.9 5.8m6.8 1.9 1.4-1.9M5.5 13H3.8m16.4 0h-1.7M9.2 16.8v2m5.6-2v2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>INSTAGRAM TOOLS</div>
+    </header>
+    <section class="upload-card" id="dropzone" aria-label="Instagram export upload">
+      <div class="upload-copy"><div class="upload-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M5 14.5v3.8A1.7 1.7 0 0 0 6.7 20h10.6a1.7 1.7 0 0 0 1.7-1.7v-3.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><h2>Load your Instagram export</h2><p>Select JSON files from your export or the export ZIP. Contacts and connection files are recognized automatically.</p></div></div>
+      <div class="upload-actions"><span class="file-note" id="fileNote">JSON, HTML, or ZIP · stays in your browser</span><button class="primary" id="chooseBtn" type="button">Choose files</button><input id="fileInput" type="file" multiple accept=".json,.html,.htm,.zip,application/json,text/html,application/zip" aria-label="Choose Instagram export files"></div>
+    </section>
+    <div class="mode-switch" role="tablist" aria-label="Choose data view"><button class="mode-button active" id="connectionsMode" role="tab" aria-selected="true" aria-controls="connectionsPanel">Followers &amp; Following</button><button class="mode-button" id="contactsMode" role="tab" aria-selected="false" aria-controls="contactsPanel" tabindex="-1">Contacts</button></div>
+    <section class="mode-panel" id="connectionsPanel" role="tabpanel" aria-labelledby="connectionsMode"><section class="stats" aria-label="Connection totals">
+      <div class="stat"><div class="stat-label"><span class="dot"></span>Following</div><div class="stat-value" id="statFollowing">—</div></div>
+      <div class="stat"><div class="stat-label"><span class="dot"></span>Followers</div><div class="stat-value" id="statFollowers">—</div></div>
+      <div class="stat"><div class="stat-label"><span class="dot"></span>Don’t follow back</div><div class="stat-value" id="statNotBack">—</div></div>
+      <div class="stat"><div class="stat-label"><span class="dot"></span>Pending requests</div><div class="stat-value" id="statPending">—</div></div>
+    </section>
+    <section class="workspace" aria-label="Instagram account lists">
+      <div class="workspace-head"><div class="tabs" role="tablist" aria-label="Choose a list">
+        <button class="tab active" role="tab" aria-selected="true" data-list="notback" id="tab-notback" aria-controls="rows">Don’t follow back <span class="tab-count" id="countNotback">0</span></button>
+        <button class="tab" role="tab" aria-selected="false" data-list="pending" id="tab-pending" aria-controls="rows" tabindex="-1">Pending <span class="tab-count" id="countPending">0</span></button>
+        <button class="tab" role="tab" aria-selected="false" data-list="notfollowing" id="tab-notfollowing" aria-controls="rows" tabindex="-1">You don’t follow back <span class="tab-count" id="countNotfollowing">0</span></button>
+        <button class="tab" role="tab" aria-selected="false" data-list="following" id="tab-following" aria-controls="rows" tabindex="-1">Following <span class="tab-count" id="countFollowing">0</span></button>
+      </div><label class="sr-only" for="search">Filter this list</label><input class="search" id="search" type="search" placeholder="Find an account…" autocomplete="off"></div>
+      <div class="list-meta"><span id="listTitle"><strong>Don’t follow back</strong></span><span id="listCount">0 accounts</span></div>
+      <div class="table-head"><span>Account</span><span>Relationship</span><span>Profile</span><span>Done</span></div>
+      <div class="rows" id="rows" tabindex="-1" role="tabpanel" aria-labelledby="tab-notback" aria-live="polite"></div>
+      <nav class="pagination" id="accountPagination" aria-label="Account pages" hidden><button class="page-button" id="accountsPrevious" type="button" aria-controls="rows">Previous</button><span id="accountsPage" aria-live="polite"></span><button class="page-button" id="accountsNext" type="button" aria-controls="rows">Next</button></nav>
+      <div class="bottom-note"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M12 10.7v5m0-8h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Instagram’s export can be a few days old. Profile links open Instagram so you can review and unfollow or cancel a request yourself. Done marks save in this browser; uncheck anytime.</span></div>
+    </section></section>
+    <section class="mode-panel" id="contactsPanel" role="tabpanel" aria-labelledby="contactsMode" hidden><section class="workspace" aria-label="Synced contacts"><div class="workspace-head"><div><strong style="font-size:12px;letter-spacing:.1em;text-transform:uppercase">Synced contacts</strong></div><label class="sr-only" for="contactSearch">Filter contacts</label><input class="search" id="contactSearch" type="search" placeholder="Find a contact…" autocomplete="off"></div><div class="mode-intro" id="contactSummary">Import the contacts_contact_info.json file from your Instagram export.</div><div class="contact-grid-wrap"><div class="contact-grid" id="contactGrid" role="region" aria-label="Contact results" tabindex="-1" aria-live="polite"></div></div><nav class="pagination" id="contactPagination" aria-label="Contact pages" hidden><button class="page-button" id="contactsPrevious" type="button" aria-controls="contactGrid">Previous</button><span id="contactsPage" aria-live="polite"></span><button class="page-button" id="contactsNext" type="button" aria-controls="contactGrid">Next</button></nav><div class="bottom-note"><span>Contacts are read locally in this browser. Names and phone numbers come from Instagram’s synced contacts export.</span></div></section></section>
+  </main>
+  <div class="toast" role="status" id="toast"></div>
+  <script src="./vendor/jszip.min.js"></script>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

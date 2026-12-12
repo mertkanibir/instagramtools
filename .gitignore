@@ -1,0 +1,48 @@
+node_modules/
+.DS_Store
+.env
+.env.*
+coverage/
+test-results/
+playwright-report/
+
+# Local hosting metadata
+.openai/
+.sites-checkout/
+.sites-runtime/
+
+# Downloaded archives and extracted Instagram data
+upload/
+uploads/
+exports/
+*.[zZ][iI][pP]
+instagram-*/
+instagram_*/
+connections/
+followers_and_following/
+personal_information/
+your_instagram_activity/
+
+# Individual exports and numbered shards, even outside the export folder
+followers.[jJ][sS][oO][nN]
+followers_[0-9]*.[jJ][sS][oO][nN]
+followers.[hH][tT][mM]*
+followers_[0-9]*.[hH][tT][mM]*
+following.[jJ][sS][oO][nN]
+following_[0-9]*.[jJ][sS][oO][nN]
+following.[hH][tT][mM]*
+following_[0-9]*.[hH][tT][mM]*
+pending_follow_requests.[jJ][sS][oO][nN]
+pending_follow_requests_[0-9]*.[jJ][sS][oO][nN]
+pending_follow_requests.[hH][tT][mM]*
+pending_follow_requests_[0-9]*.[hH][tT][mM]*
+contacts_contact_info.[jJ][sS][oO][nN]
+contacts_contact_info_[0-9]*.[jJ][sS][oO][nN]
+synced_contacts.[jJ][sS][oO][nN]
+synced_contacts_[0-9]*.[jJ][sS][oO][nN]
+
+# Only these checked-in examples contain verified synthetic data.
+!/tests/fixtures/contacts_contact_info.json
+!/tests/fixtures/followers_1.json
+!/tests/fixtures/following.json
+!/tests/fixtures/pending_follow_requests.json

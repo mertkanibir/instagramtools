@@ -1,0 +1,137 @@
+<h1 align="center">Instagram Tools</h1>
+
+<p align="center">
+  <a href="https://developer.mozilla.org/en-US/docs/Web/HTML"><img src="https://img.shields.io/badge/HTML5-E34F26?style=plastic&logo=html5&logoColor=white" alt="HTML5" /></a>
+  <a href="https://developer.mozilla.org/en-US/docs/Web/CSS"><img src="https://img.shields.io/badge/CSS3-1572B6?style=plastic&logoColor=white" alt="CSS3" /></a>
+  <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript"><img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=plastic&logo=javascript&logoColor=black" alt="JavaScript" /></a>
+</p>
+
+<p align="center">
+  <a href="https://stuk.github.io/jszip/"><img src="https://img.shields.io/badge/JSZip-D4A000?style=plastic&logoColor=white" alt="JSZip" /></a>
+  <a href="https://nodejs.org/"><img src="https://img.shields.io/badge/Node.js%2024-339933?style=plastic&logo=nodedotjs&logoColor=white" alt="Node.js 24" /></a>
+  <a href="https://playwright.dev/"><img src="https://img.shields.io/badge/Playwright-2EAD33?style=plastic&logoColor=white" alt="Playwright" /></a>
+</p>
+
+Compare followers and following, check pending requests, and search synced contacts from your Instagram export. The app reads JSON, HTML, and ZIP files in your browser. It never asks for your Instagram password or connects to Instagram's API.
+
+Instagram Tools is an independent project with no affiliation with Instagram or Meta.
+
+<p align="center">
+  <a href="docs/screenshots/desktop-connections.png"><img src="docs/screenshots/desktop-connections.png" alt="Connection comparison, using synthetic demo accounts" width="960" /></a>
+</p>
+
+<details>
+<summary>View contacts and the mobile interface</summary>
+
+<p align="center">
+  <a href="docs/screenshots/desktop-contacts.png"><img src="docs/screenshots/desktop-contacts.png" alt="Instagram Tools synced contacts with fictional names and reserved demonstration numbers" width="960" /></a>
+</p>
+
+<p align="center">
+  <a href="docs/screenshots/mobile-connections.png"><img src="docs/screenshots/mobile-connections.png" alt="Instagram Tools connection review on mobile" width="390" /></a>
+</p>
+
+</details>
+
+## Run locally
+
+Use Node.js 22 or newer. CI uses Node.js 24.
+
+```sh
+npm ci
+npm start
+```
+
+Open [http://127.0.0.1:5180](http://127.0.0.1:5180). Set `PORT` to change the local port.
+
+**Try the demo** by clicking **Choose files** and selecting all four JSON files in [`tests/fixtures/`](tests/fixtures/). You should see four accounts followed, three followers, two pending requests and four synced contacts. All the records are fictional.
+
+You can also preview the app with Python alone. The complete app and ZIP library are in `dist/`. Run this command from the repository root and open the same address.
+
+```sh
+python3 -m http.server 5180 --bind 127.0.0.1 --directory dist
+```
+
+Use one server at a time. Both serve the app over HTTP so the browser can load its JavaScript modules.
+
+## Use your export
+
+Request an Instagram data download with followers, following, pending requests and any synced contacts you want to review. Choose JSON if you need contacts. Keep personal files outside this repository, especially outside the web server's `dist/` directory.
+
+1. Click **Choose files** or drag your ZIP or extracted files onto the file selection area.
+2. Select **all numbered parts of a list together**, such as `followers_1.json` and `followers_2.json`. The app combines them and removes duplicates.
+3. Load both followers and following from the **same export** to compare the two lists.
+4. Search by username or display name across the full list. Results appear in pages of up to 200 records.
+5. Click **Open profile** to visit an account on Instagram. Check **Done** to mark it as reviewed in the current list.
+6. Switch to **Contacts** to search names or phone numbers.
+
+A successful import replaces only the categories it contains. For example, adding contacts keeps your connection lists. Selecting a single follower file later replaces the entire follower list. Reload the page before switching accounts or exports.
+
+| Category | Recognized filenames |
+| --- | --- |
+| Followers | `followers.json`, `followers_1.json` and other numbered parts |
+| Following | `following.json` and numbered parts |
+| Pending requests | `pending_follow_requests.json` and numbered parts |
+| Synced contacts | `contacts_contact_info.json`, `synced_contacts.json` and numbered parts |
+
+The three account lists also accept `.html` and `.htm` files with the same base names. The ZIP reader looks for these filenames in any folder and decompresses only matching files. The app can also identify an individual contacts JSON file by its `contacts_contact_info` collection.
+
+If the app cannot recognize an empty HTML list, it rejects the selection and keeps your current data. Try a JSON export instead, especially for localized HTML.
+
+Selections are limited to 100 MB of input and 100 MB of expanded data. The ZIP reader accepts up to 1,000 recognized files. For a larger export, extract it first and select only the files you need.
+
+## What the lists mean
+
+| List | What it shows |
+| --- | --- |
+| **Don’t follow back** | Accounts you follow that are missing from your followers |
+| **You don’t follow back** | Followers missing from the accounts you follow |
+| **Pending** | Follow requests you sent that were pending at export time |
+| **Following** | All accounts you followed at export time |
+| **Contacts** | Names and phone numbers in the synced contacts export |
+
+These lists reflect the downloaded snapshot. The app cannot check live relationships, unfollow an account or cancel a request. In the stats panel, a dash means the data is missing and a zero means the loaded list is empty.
+
+## Privacy and storage
+
+The app processes your export in browser memory. It never uploads the selected files. Reloading or closing the page discards imported lists and contacts.
+
+**Done marks persist across reloads.** For each checked account, the app saves the list name and username in local storage under `instagramToolsDone-v1`. Marks belong to the browser and site origin and can carry over between exports on the same device. Uncheck individual marks or clear the site's browser storage to remove them all.
+
+The browser requests the page and bundled assets from the static host. The app includes no analytics, remote fonts or third-party scripts loaded over the network. Clicking **Open profile** opens Instagram in a separate tab.
+
+## Source map
+
+| File | Responsibility |
+| --- | --- |
+| `dist/index.html` | Page structure and accessible controls |
+| `dist/styles.css` | Layout, system dark theme and responsive styles |
+| `dist/app.js` | Browser state, rendering, file selection, tabs and Done marks |
+| `dist/lib/exports.js` | File recognition, parsing, normalization and set comparison |
+| `dist/vendor/` | Bundled JSZip 3.10.1 and upstream license |
+| `scripts/serve.mjs` | Local static preview server, bound to loopback |
+| `scripts/browser-smoke.mjs` | End-to-end checks and reproducible screenshots |
+| `tests/fixtures/` | Synthetic account and contact exports |
+
+See [architecture and import behavior](docs/ARCHITECTURE.md), [source provenance](docs/PROVENANCE.md), and the [screenshot gallery](docs/SCREENSHOTS.md).
+
+## Verification
+
+After `npm ci`, install Chromium and run both the unit and browser suites.
+
+```sh
+npx playwright install chromium
+npm run check
+```
+
+Use `npm test` for unit tests alone or `npm run test:browser` for the Chromium checks. Run `npm run screenshots` to regenerate the gallery with demo data. The [verification guide](docs/VERIFICATION.md) describes coverage and expected results.
+
+## Reporting issues and contributing
+
+Include your browser version, file format, steps to reproduce, expected result and actual result. Use **synthetic data only** in issues, pull requests, test files, logs and screenshots. Start with the demo fixtures and change the fields needed to reproduce the problem. Never attach a real export, account list or contact record.
+
+## Static hosting
+
+Publish only the contents of `dist/` on a static host you trust. There is no build step or application backend. Configure access on the host and keep personal exports outside the served directory.
+
+JSZip is bundled under its [upstream license](dist/vendor/JSZIP-LICENSE.md). Run `npm run vendor` after an intentional JSZip dependency update to refresh the bundle and license together.

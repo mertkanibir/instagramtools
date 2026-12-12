@@ -1,0 +1,25 @@
+{
+  "name": "instagram-tools",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Compare followers, review pending requests and search synced contacts from an Instagram export in your browser.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "start": "node scripts/serve.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "test:browser": "node scripts/browser-smoke.mjs",
+    "check": "npm test && npm run test:browser",
+    "vendor": "node scripts/vendor.mjs",
+    "screenshots": "node scripts/browser-smoke.mjs --screenshots"
+  },
+  "dependencies": {
+    "jszip": "3.10.1"
+  },
+  "devDependencies": {
+    "playwright": "1.64.0"
+  }
+}
