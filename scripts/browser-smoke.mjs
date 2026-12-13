@@ -173,12 +173,15 @@ try {
   assert.equal(await page.locator('.contact-card').count(), 4);
   await page.locator('#contactSearch').fill('0102');
   assert.equal(await page.locator('.contact-card').count(), 1);
-  await page.locator('#contactSearch').fill('');
+  // Start with one filtered result. The offline import resets the filter and
+  // replaces the grid, then Chromium resolves the inline SVGs on a render pass.
   await context.setOffline(true);
   await upload(['contacts_contact_info.json']);
-  await page.locator('#contactsPanel .contact-card').first().waitFor();
+  await page.waitForFunction(() => {
+    const icons = document.querySelectorAll('#contactsPanel .contact-card .icon use');
+    return icons.length === 4 && [...icons].every(icon => icon.getBBox().width > 0);
+  });
   assert.equal(await page.locator('#statFollowing').innerText(), '4', 'Contacts import must retain connections');
-  assert.ok(await page.locator('#contactGrid .icon use').first().evaluate(el => el.getBBox().width > 0), 'New icon references render offline');
   await context.setOffline(false);
   await page.getByRole('tab', { name: 'Connections', exact: true }).click();
   await page.getByRole('tab', { name: /^Don’t follow back/ }).click();
