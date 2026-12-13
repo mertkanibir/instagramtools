@@ -12,7 +12,7 @@
   <a href="https://playwright.dev/"><img src="https://img.shields.io/badge/Playwright-2EAD33?style=plastic&logoColor=white" alt="Playwright" /></a>
 </p>
 
-Compare followers and following, check pending requests, and search synced contacts from your Instagram export. The app reads JSON, HTML, and ZIP files in your browser. It never asks for your Instagram password or connects to Instagram's API.
+See who follows you back, explore follow dates, review pending requests and search synced contacts in a private dashboard. The app reads JSON, HTML, and ZIP files in your browser. It never asks for your Instagram password or connects to Instagram's API.
 
 Instagram Tools is an independent project with no affiliation with Instagram or Meta.
 
@@ -21,7 +21,11 @@ Instagram Tools is an independent project with no affiliation with Instagram or 
 </p>
 
 <details>
-<summary>View contacts and the mobile interface</summary>
+<summary>Explore follow dates, contacts and the mobile dashboard</summary>
+
+<p align="center">
+  <a href="docs/screenshots/desktop-dates.png"><img src="docs/screenshots/desktop-dates.png" alt="Six months of dated records from the sample network" width="960" /></a>
+</p>
 
 <p align="center">
   <a href="docs/screenshots/desktop-contacts.png"><img src="docs/screenshots/desktop-contacts.png" alt="Instagram Tools synced contacts with fictional names and reserved demonstration numbers" width="960" /></a>
@@ -44,7 +48,9 @@ npm start
 
 Open [http://127.0.0.1:5180](http://127.0.0.1:5180). Set `PORT` to change the local port.
 
-**Try the demo** by clicking **Choose files** and selecting all four JSON files in [`tests/fixtures/`](tests/fixtures/). You should see four accounts followed, three followers, two pending requests and four synced contacts. All the records are fictional.
+**Explore the demo** directly on the opening screen. It contains 1,420 fictional connections, 24 pending requests and 16 contacts. Preview a profile, select a ring segment or switch to **Follow dates** and choose a month. Mark accounts as **Done** and use **Filters** to review what remains.
+
+For a smaller example, open **Import data → Choose files** and select all four JSON files in [`tests/fixtures/`](tests/fixtures/). The sample files have four accounts followed, three followers, two pending requests and four synced contacts.
 
 You can also preview the app with Python alone. The complete app and ZIP library are in `dist/`. Run this command from the repository root and open the same address.
 
@@ -58,14 +64,14 @@ Use one server at a time. Both serve the app over HTTP so the browser can load i
 
 Request an Instagram data download with followers, following, pending requests and any synced contacts you want to review. Choose JSON if you need contacts. Keep personal files outside this repository, especially outside the web server's `dist/` directory.
 
-1. Click **Choose files** or drag your ZIP or extracted files onto the file selection area.
+1. Click **Import data → Choose files** or drop your ZIP or extracted files onto the dashboard.
 2. Select **all numbered parts of a list together**, such as `followers_1.json` and `followers_2.json`. The app combines them and removes duplicates.
 3. Load both followers and following from the **same export** to compare the two lists.
-4. Search by username or display name across the full list. Results appear in pages of up to 200 records.
-5. Click **Open profile** to visit an account on Instagram. Check **Done** to mark it as reviewed in the current list.
-6. Switch to **Contacts** to search names or phone numbers.
+4. Select a summary number or chart segment to open a list. Search by username or display name and switch between list and grid views. Imported lists show up to 200 records per page.
+5. Select an account to see the available dates. **Open profile** visits Instagram. Check **Done** to mark the account as reviewed in the current list.
+6. Switch to **Contacts** to filter by initial, search names or phone numbers, and copy a number.
 
-A successful import replaces only the categories it contains. For example, adding contacts keeps your connection lists. Selecting a single follower file later replaces the entire follower list. Reload the page before switching accounts or exports.
+Your first successful import removes all fictional records. Later imports replace only the categories they contain. For example, adding contacts keeps your connection lists. Selecting a single follower file later replaces the entire follower list. Before switching accounts or exports, choose **Your export → Clear imported lists** or reload the page.
 
 | Category | Recognized filenames |
 | --- | --- |
@@ -84,6 +90,9 @@ Selections are limited to 100 MB of input and 100 MB of expanded data. The ZIP r
 
 | List | What it shows |
 | --- | --- |
+| **All accounts** | Unique accounts from the available followers and following lists |
+| **Mutuals** | Accounts that follow you and that you follow |
+| **Followers** | All accounts following you at export time |
 | **Don’t follow back** | Accounts you follow that are missing from your followers |
 | **You don’t follow back** | Followers missing from the accounts you follow |
 | **Pending** | Follow requests you sent that were pending at export time |
@@ -92,13 +101,15 @@ Selections are limited to 100 MB of input and 100 MB of expanded data. The ZIP r
 
 These lists reflect the downloaded snapshot. The app cannot check live relationships, unfollow an account or cancel a request. In the stats panel, a dash means the data is missing and a zero means the loaded list is empty.
 
+**Follow dates** groups dated JSON records by UTC month. It shows six months ending with the latest recorded date in the selected list. Undated records appear in the coverage counts and stay out of monthly totals. A zero means no known dates for that month. This snapshot cannot show past unfollows or net growth.
+
 ## Privacy and storage
 
 The app processes your export in browser memory. It never uploads the selected files. Reloading or closing the page discards imported lists and contacts.
 
-**Done marks persist across reloads.** For each checked account, the app saves the list name and username in local storage under `instagramToolsDone-v1`. Marks belong to the browser and site origin and can carry over between exports on the same device. Uncheck individual marks or clear the site's browser storage to remove them all.
+**Done marks for imported accounts persist across reloads.** For each checked account, the app saves the list name and username in local storage under `instagramToolsDone-v1`. Marks belong to the browser and site origin and can carry over between exports on the same device. Uncheck an individual mark or open **Privacy & storage → Clear saved marks** and confirm. Demo marks last only for the current demo session.
 
-The browser requests the page and bundled assets from the static host. The app includes no analytics, remote fonts or third-party scripts loaded over the network. Clicking **Open profile** opens Instagram in a separate tab.
+The browser requests the page and bundled assets from the static host. Portraits belong to the fictional demo. Imported accounts use initials and the app never requests a profile image. The app includes no analytics, remote fonts or third-party scripts loaded over the network. Clicking **Open profile** opens Instagram in a separate tab.
 
 ## Source map
 
@@ -108,6 +119,9 @@ The browser requests the page and bundled assets from the static host. The app i
 | `dist/styles.css` | Layout, system dark theme and responsive styles |
 | `dist/app.js` | Browser state, rendering, file selection, tabs and Done marks |
 | `dist/lib/exports.js` | File recognition, parsing, normalization and set comparison |
+| `dist/lib/mix.js`, `activity.js`, `counts.js` | Relationship chart, monthly records and count formatting |
+| `dist/lib/demo.js` | Fictional sample network |
+| `dist/assets/` | Local artwork, demo portraits, logo and fonts |
 | `dist/vendor/` | Bundled JSZip 3.10.1 and upstream license |
 | `scripts/serve.mjs` | Local static preview server, bound to loopback |
 | `scripts/browser-smoke.mjs` | End-to-end checks and reproducible screenshots |
@@ -138,4 +152,4 @@ Run `npm run vendor` after an intentional JSZip dependency update to refresh the
 
 ## License
 
-Instagram Tools is available under the [MIT License](LICENSE). The bundled copy of JSZip retains its [upstream license](dist/vendor/JSZIP-LICENSE.md).
+Instagram Tools is available under the [MIT License](LICENSE). The bundled copy of JSZip retains its [upstream license](dist/vendor/JSZIP-LICENSE.md). [DM Sans](dist/vendor/dm-sans-LICENSE.txt) and [Fraunces](dist/vendor/fraunces-LICENSE.txt) use the SIL Open Font License 1.1.

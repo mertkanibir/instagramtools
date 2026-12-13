@@ -1,44 +1,313 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#090b12" />
-  <meta name="description" content="Review Instagram followers, following, requests, and synced contacts privately in your browser." />
-  <title>Instagram Tools — Connection Check</title>
-  <link rel="stylesheet" href="./styles.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9fb">
+  <meta name="description" content="Explore followers, following, requests and synced contacts from your Instagram export. Your files stay in this browser.">
+  <title>Instagram Tools · Connections</title>
+  <link rel="icon" href="./assets/mark.svg">
+  <link rel="preload" href="./assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fraunces-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" class="icon-library">
+  <symbol id="i-connections" viewBox="0 0 24 24">
+    <circle cx="9" cy="8" r="3.5"/><path d="M2 20v-1c0-3 2.7-5 7-5s7 2 7 5v1m0-15a3.4 3.4 0 0 1 0 6.5m2 3.2c2.5.8 4 2.4 4 4.7v.6"/>
+  </symbol>
+  <symbol id="i-contacts" viewBox="0 0 24 24">
+    <rect x="5" y="2.5" width="16" height="19" rx="3"/><path d="M3 7h4m-4 5h4m-4 5h4m2.5-.5c.3-3.7 7-3.7 7 0"/><circle cx="13" cy="9" r="2.2"/>
+  </symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24">
+    <rect x="4.5" y="10" width="15" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4.5v2"/>
+  </symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24">
+    <path d="M20.6 14a9 9 0 0 1-10.7-10.7A9 9 0 1 0 20.6 14Z"/>
+  </symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2m10-10h-2M4 12H2m17-7-1.4 1.4M6.4 17.6 5 19M5 5l1.4 1.4m11.2 11.2L19 19"/>
+  </symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24">
+    <path d="M12 15V3m-5 5 5-5 5 5M3.5 14v4A2.5 2.5 0 0 0 6 20.5h12a2.5 2.5 0 0 0 2.5-2.5v-4"/>
+  </symbol>
+  <symbol id="i-demo" viewBox="0 0 24 24">
+    <path d="M3 10c4.7-1 6-2.3 7-7 1 4.7 2.3 6 7 7-4.7 1-6 2.3-7 7-1-4.7-2.3-6-7-7Zm12 8c2.1-.6 2.4-.9 3-3 .6 2.1.9 2.4 3 3-2.1.6-2.4.9-3 3-.6-2.1-.9-2.4-3-3Z"/>
+  </symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.2" stroke-width="2.3"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></symbol>
+  <symbol id="i-filters" viewBox="0 0 24 24">
+    <path d="M3 7h9m5 0h4m-18 10h4m5 0h9"/><circle cx="14.5" cy="7" r="2.5"/><circle cx="9.5" cy="17" r="2.5"/>
+  </symbol>
+  <symbol id="i-ring" viewBox="0 0 24 24">
+    <path d="M11 3a9 9 0 1 0 10 10H11V3Z"/><path d="M15 3.5V9h5.5A8 8 0 0 0 15 3.5Z"/>
+  </symbol>
+  <symbol id="i-bars" viewBox="0 0 24 24"><path d="M4 15v5m5.33-11v11m5.34-17v17M20 12v8" stroke-width="2.8"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24">
+    <rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1.2"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1.2"/>
+    <rect x="3.5" y="14" width="6.5" height="6.5" rx="1.2"/><rect x="14" y="14" width="6.5" height="6.5" rx="1.2"/>
+  </symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 5.5h13M8 12h13M8 18.5h13M3 5.5h.5M3 12h.5M3 18.5h.5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M10 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-4m-7-2 8-8m-7 0h7v7"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+  <symbol id="i-diagonal" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24">
+    <rect x="8.5" y="8.5" width="12.5" height="12.5" rx="2"/><path d="M5 15.5H4a1 1 0 0 1-1-1V5a2 2 0 0 1 2-2h9a1.5 1.5 0 0 1 1.5 1.5V5"/>
+  </symbol>
+  <symbol id="i-mutual" viewBox="0 0 24 24"><path d="M3 8h17l-4-4m5 12H4l4 4"/></symbol>
+  <symbol id="i-pending" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-notback" viewBox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6"/></symbol>
+  <symbol id="i-notfollowing" viewBox="0 0 24 24"><path d="M21 12H4m6-6-6 6 6 6"/></symbol>
+</svg>
+
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <div class="brand"><img src="./assets/mark.svg" width="38" height="38" alt="">Instagram Tools</div>
+      <div class="mode-switch" role="tablist" aria-label="Choose data view">
+        <button class="mode-button" id="connectionsMode" role="tab" aria-selected="true" aria-controls="connectionsPanel">
+          <svg class="icon" aria-hidden="true"><use href="#i-connections"/></svg>Connections
+        </button>
+        <button class="mode-button" id="contactsMode" role="tab" aria-selected="false" aria-controls="contactsPanel" tabindex="-1">
+          <svg class="icon" aria-hidden="true"><use href="#i-contacts"/></svg>Contacts
+        </button>
+      </div>
+      <div class="header-actions">
+        <button class="quiet privacy" data-dialog="privacyDialog" aria-label="Local only · Privacy settings">
+          <svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span>Local only</span>
+        </button>
+        <button class="icon-button" id="theme" aria-label="Toggle dark mode">
+          <svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg>
+        </button>
+        <button class="primary" data-dialog="importDialog" aria-label="Import data">
+          <svg class="icon" aria-hidden="true"><use href="#i-upload"/></svg><span>Import<span class="extra"> data</span></span>
+        </button>
+      </div>
+    </div>
+  </header>
   <main class="shell">
-    <header class="topbar">
-      <div class="brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M7.2 12.1c0-2.65 2.15-4.8 4.8-4.8s4.8 2.15 4.8 4.8v4.7H7.2v-4.7Z" stroke="currentColor" stroke-width="1.8"/><path d="M9.3 7.7 7.9 5.8m6.8 1.9 1.4-1.9M5.5 13H3.8m16.4 0h-1.7M9.2 16.8v2m5.6-2v2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>INSTAGRAM TOOLS</div>
-    </header>
-    <section class="upload-card" id="dropzone" aria-label="Instagram export upload">
-      <div class="upload-copy"><div class="upload-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M5 14.5v3.8A1.7 1.7 0 0 0 6.7 20h10.6a1.7 1.7 0 0 0 1.7-1.7v-3.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><h2>Load your Instagram export</h2><p>Select JSON files from your export or the export ZIP. Contacts and connection files are recognized automatically.</p></div></div>
-      <div class="upload-actions"><span class="file-note" id="fileNote">JSON, HTML, or ZIP · stays in your browser</span><button class="primary" id="chooseBtn" type="button">Choose files</button><input id="fileInput" type="file" multiple accept=".json,.html,.htm,.zip,application/json,text/html,application/zip" aria-label="Choose Instagram export files"></div>
+    <noscript>Enable JavaScript to review your export in this browser.</noscript>
+    <section class="overview" aria-label="Overview">
+      <div class="hero">
+        <div class="decoration" aria-hidden="true">
+          <svg class="orbit" viewBox="0 0 420 300" fill="none">
+            <ellipse cx="209" cy="150" rx="248" ry="103" transform="rotate(-22 209 150)"/>
+            <ellipse cx="209" cy="150" rx="204" ry="130" transform="rotate(-30 209 150)"/>
+            <circle cx="21" cy="167" r="3" fill="white"/>
+          </svg>
+          <img src="./assets/camera.webp" alt="" width="1008" height="672" fetchpriority="high">
+        </div>
+        <button id="source" data-dialog="importDialog">
+          <svg class="icon" aria-hidden="true"><use href="#i-demo"/></svg>
+          <span id="sourceName">Demo data</span>
+          <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+        </button>
+        <h1 id="title">Your <em>network</em></h1>
+        <div class="stats" id="connectionStats" aria-label="Connection totals">
+          <button class="stat" data-list="followers">
+            <strong id="statFollowers">—</strong><span>Followers<svg class="icon" aria-hidden="true"><use href="#i-diagonal"/></svg></span>
+          </button>
+          <button class="stat" data-list="following">
+            <strong id="statFollowing">—</strong><span>Following<svg class="icon" aria-hidden="true"><use href="#i-diagonal"/></svg></span>
+          </button>
+          <button class="stat" data-list="pending">
+            <strong id="statPending">—</strong><span>Pending<svg class="icon" aria-hidden="true"><use href="#i-diagonal"/></svg></span>
+          </button>
+        </div>
+        <div id="contactStats" hidden><strong id="statContacts">—</strong><span>Synced contacts</span></div>
+      </div>
+      <section class="breakdown panel" id="mix" aria-labelledby="mixTitle">
+        <div class="card-heading">
+          <div class="chart-title">
+            <h2 id="mixTitle">Connection mix</h2>
+            <button class="icon-button" aria-label="About these charts" data-dialog="mixDialog">
+              <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+            </button>
+          </div>
+          <div class="layout-controls" role="group" aria-label="Choose chart">
+            <button class="icon-button" aria-label="Connection mix" aria-pressed="true" id="showMix" title="Connection mix">
+              <svg class="icon" aria-hidden="true"><use href="#i-ring"/></svg>
+            </button>
+            <button class="icon-button" aria-label="Follow dates" aria-pressed="false" id="showDates" title="Follow dates">
+              <svg class="icon" aria-hidden="true"><use href="#i-bars"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="mix-content">
+          <div class="donut">
+            <svg id="segments" viewBox="0 0 180 180" aria-hidden="true"></svg>
+            <div class="donut-center"><strong id="total"></strong><span id="totalLabel"></span></div>
+          </div>
+          <div class="legend" id="legend">
+            <button data-list="mutual"><span class="swatch"></span>Mutuals<strong id="statMutual">—</strong></button>
+            <button data-list="notback"><span class="swatch"></span>Don’t follow back<strong id="statNotBack">—</strong></button>
+            <button data-list="notfollowing"><span class="swatch"></span>You don’t follow back<strong id="statNotFollowing">—</strong></button>
+          </div>
+        </div>
+        <div id="activity" hidden>
+          <div class="activity-controls">
+            <select aria-label="Date chart list" id="dateSeries">
+              <option value="followers">Followers</option>
+              <option value="following">Following</option>
+              <option value="pending">Pending</option>
+            </select>
+            <span id="dateCoverage" aria-live="polite"></span>
+          </div>
+          <div id="bars"></div>
+        </div>
+      </section>
+      <section class="breakdown panel" id="alphabet" aria-labelledby="alphabetTitle" hidden>
+        <div class="card-heading"><h2 id="alphabetTitle">Browse by initial</h2><button id="allContacts">Show all</button></div>
+        <div id="letters"></div>
+      </section>
     </section>
-    <div class="mode-switch" role="tablist" aria-label="Choose data view"><button class="mode-button active" id="connectionsMode" role="tab" aria-selected="true" aria-controls="connectionsPanel">Followers &amp; Following</button><button class="mode-button" id="contactsMode" role="tab" aria-selected="false" aria-controls="contactsPanel" tabindex="-1">Contacts</button></div>
-    <section class="mode-panel" id="connectionsPanel" role="tabpanel" aria-labelledby="connectionsMode"><section class="stats" aria-label="Connection totals">
-      <div class="stat"><div class="stat-label"><span class="dot"></span>Following</div><div class="stat-value" id="statFollowing">—</div></div>
-      <div class="stat"><div class="stat-label"><span class="dot"></span>Followers</div><div class="stat-value" id="statFollowers">—</div></div>
-      <div class="stat"><div class="stat-label"><span class="dot"></span>Don’t follow back</div><div class="stat-value" id="statNotBack">—</div></div>
-      <div class="stat"><div class="stat-label"><span class="dot"></span>Pending requests</div><div class="stat-value" id="statPending">—</div></div>
+    <section id="connectionsPanel" class="panel workspace" role="tabpanel" aria-labelledby="connectionsMode">
+      <div class="toolbar">
+        <div class="workspace-title">
+          <h2>Accounts</h2>
+          <span id="progress"><span class="mini-ring"></span><span id="progressLabel" aria-live="polite"></span></span>
+        </div>
+        <div class="toolbar-actions">
+          <label class="search-box">
+            <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+            <input id="search" type="search" aria-label="Search accounts" placeholder="Search accounts" autocomplete="off">
+          </label>
+          <details id="filterMenu">
+            <summary aria-label="Filters and sorting" class="control">
+              <svg class="icon" aria-hidden="true"><use href="#i-filters"/></svg><span>Filters</span>
+            </summary>
+            <div class="filter-panel panel">
+              <div class="card-heading"><strong>Filters</strong><button id="resetFilters">Reset</button></div>
+              <label>Review status
+                <select id="review">
+                  <option value="any">All accounts</option>
+                  <option value="todo">To review</option>
+                  <option value="done">Reviewed</option>
+                </select>
+              </label>
+              <label>Sort by
+                <select id="sort">
+                  <option value="default">Original order</option>
+                  <option value="newest">Newest first</option>
+                  <option value="oldest">Oldest first</option>
+                  <option value="name">Username A–Z</option>
+                </select>
+              </label>
+              <button class="primary" id="showResults">Show results</button>
+            </div>
+          </details>
+          <div class="layout-controls" role="group" aria-label="Account layout">
+            <button class="icon-button" aria-label="List view" aria-pressed="true" id="list">
+              <svg class="icon" aria-hidden="true"><use href="#i-list"/></svg>
+            </button>
+            <button class="icon-button" aria-label="Grid view" aria-pressed="false" id="grid">
+              <svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="tabs-wrap">
+        <button class="tab-scroll backward" aria-label="Show earlier lists" aria-controls="accountTabs" hidden><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
+        <div class="tabs" id="accountTabs" role="tablist" aria-label="Choose a list">
+          <button class="tab" role="tab" aria-selected="true" data-list="all" id="tab-all" aria-controls="rows">All accounts <span></span></button>
+          <button class="tab" role="tab" aria-selected="false" data-list="mutual" id="tab-mutual" aria-controls="rows" tabindex="-1">Mutuals <span></span></button>
+          <button class="tab" role="tab" aria-selected="false" data-list="notback" id="tab-notback" aria-controls="rows" tabindex="-1">Don’t follow back <span></span></button>
+          <button class="tab" role="tab" aria-selected="false" data-list="notfollowing" id="tab-notfollowing" aria-controls="rows" tabindex="-1">You don’t follow back <span></span></button>
+          <button class="tab" role="tab" aria-selected="false" data-list="pending" id="tab-pending" aria-controls="rows" tabindex="-1">Pending <span></span></button>
+          <button class="tab" role="tab" aria-selected="false" data-list="followers" id="tab-followers" aria-controls="rows" tabindex="-1">Followers <span></span></button>
+          <button class="tab" role="tab" aria-selected="false" data-list="following" id="tab-following" aria-controls="rows" tabindex="-1">Following <span></span></button>
+        </div>
+        <button class="tab-scroll forward" aria-label="Show more lists" aria-controls="accountTabs" hidden><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
+      </div>
+      <div id="activeFilters" hidden>
+        <span id="listCount" aria-live="polite"></span>
+        <button id="clearFilters">Clear filters</button>
+      </div>
+      <div class="table-head" id="tableHead"><span>Account</span><span>Relationship</span><span id="dateHeading">Connected</span><span>Profile</span><span>Done</span></div>
+      <div id="rows" tabindex="-1" role="tabpanel" aria-labelledby="tab-all"></div>
+      <nav class="pagination" id="accountPagination" aria-label="Account pages" hidden>
+        <button class="control" id="accountsPrevious" aria-controls="rows">Previous</button><span id="accountsPage" aria-live="polite"></span><button class="control" id="accountsNext" aria-controls="rows">Next</button>
+      </nav>
     </section>
-    <section class="workspace" aria-label="Instagram account lists">
-      <div class="workspace-head"><div class="tabs" role="tablist" aria-label="Choose a list">
-        <button class="tab active" role="tab" aria-selected="true" data-list="notback" id="tab-notback" aria-controls="rows">Don’t follow back <span class="tab-count" id="countNotback">0</span></button>
-        <button class="tab" role="tab" aria-selected="false" data-list="pending" id="tab-pending" aria-controls="rows" tabindex="-1">Pending <span class="tab-count" id="countPending">0</span></button>
-        <button class="tab" role="tab" aria-selected="false" data-list="notfollowing" id="tab-notfollowing" aria-controls="rows" tabindex="-1">You don’t follow back <span class="tab-count" id="countNotfollowing">0</span></button>
-        <button class="tab" role="tab" aria-selected="false" data-list="following" id="tab-following" aria-controls="rows" tabindex="-1">Following <span class="tab-count" id="countFollowing">0</span></button>
-      </div><label class="sr-only" for="search">Filter this list</label><input class="search" id="search" type="search" placeholder="Find an account…" autocomplete="off"></div>
-      <div class="list-meta"><span id="listTitle"><strong>Don’t follow back</strong></span><span id="listCount">0 accounts</span></div>
-      <div class="table-head"><span>Account</span><span>Relationship</span><span>Profile</span><span>Done</span></div>
-      <div class="rows" id="rows" tabindex="-1" role="tabpanel" aria-labelledby="tab-notback" aria-live="polite"></div>
-      <nav class="pagination" id="accountPagination" aria-label="Account pages" hidden><button class="page-button" id="accountsPrevious" type="button" aria-controls="rows">Previous</button><span id="accountsPage" aria-live="polite"></span><button class="page-button" id="accountsNext" type="button" aria-controls="rows">Next</button></nav>
-      <div class="bottom-note"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M12 10.7v5m0-8h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Instagram’s export can be a few days old. Profile links open Instagram so you can review and unfollow or cancel a request yourself. Done marks save in this browser; uncheck anytime.</span></div>
-    </section></section>
-    <section class="mode-panel" id="contactsPanel" role="tabpanel" aria-labelledby="contactsMode" hidden><section class="workspace" aria-label="Synced contacts"><div class="workspace-head"><div><strong style="font-size:12px;letter-spacing:.1em;text-transform:uppercase">Synced contacts</strong></div><label class="sr-only" for="contactSearch">Filter contacts</label><input class="search" id="contactSearch" type="search" placeholder="Find a contact…" autocomplete="off"></div><div class="mode-intro" id="contactSummary">Import the contacts_contact_info.json file from your Instagram export.</div><div class="contact-grid-wrap"><div class="contact-grid" id="contactGrid" role="region" aria-label="Contact results" tabindex="-1" aria-live="polite"></div></div><nav class="pagination" id="contactPagination" aria-label="Contact pages" hidden><button class="page-button" id="contactsPrevious" type="button" aria-controls="contactGrid">Previous</button><span id="contactsPage" aria-live="polite"></span><button class="page-button" id="contactsNext" type="button" aria-controls="contactGrid">Next</button></nav><div class="bottom-note"><span>Contacts are read locally in this browser. Names and phone numbers come from Instagram’s synced contacts export.</span></div></section></section>
+    <section id="contactsPanel" class="panel workspace" role="tabpanel" aria-labelledby="contactsMode" hidden>
+      <div class="toolbar">
+        <div class="workspace-title"><h2>Address book</h2><span id="contactSummary" aria-live="polite"></span></div>
+        <label class="search-box">
+          <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+          <input id="contactSearch" type="search" aria-label="Search contacts" placeholder="Search name or number" autocomplete="off">
+        </label>
+      </div>
+      <div id="contactGrid" role="region" aria-label="Contact results" tabindex="-1"></div>
+      <nav class="pagination" id="contactPagination" aria-label="Contact pages" hidden>
+        <button class="control" id="contactsPrevious" aria-controls="contactGrid">Previous</button><span id="contactsPage" aria-live="polite"></span><button class="control" id="contactsNext" aria-controls="contactGrid">Next</button>
+      </nav>
+    </section>
+    <footer><span id="footnote"></span><button data-dialog="privacyDialog">Privacy &amp; storage</button></footer>
   </main>
+  <dialog id="importDialog" aria-labelledby="importTitle">
+    <div class="dialog-body">
+      <button class="icon-button close" aria-label="Close import" data-close><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+      <h2 id="importTitle">Import your data</h2>
+      <p id="fileNote"></p>
+      <div id="dropzone">
+        <svg class="icon" aria-hidden="true"><use href="#i-upload"/></svg>
+        <strong>Drop your Instagram export here</strong>
+        <span>ZIP, JSON or HTML · Up to 100 MB</span>
+        <button class="primary" id="chooseBtn">Choose files</button>
+      </div>
+      <p id="importError" role="alert" hidden></p>
+      <details class="guide">
+        <summary>How do I get my export?<svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
+        <ol>
+          <li>In Instagram’s Accounts Center, find <strong>Your information and permissions</strong> and request an export to your device.</li>
+          <li>Choose your followers and following, pending requests and any synced contacts. Select all time and JSON for the most complete results.</li>
+          <li>Drop the ZIP here or choose all numbered parts of a list together. Use files from the same export.</li>
+        </ol>
+      </details>
+      <div class="dialog-actions">
+        <button id="clearData">Clear demo</button>
+        <button id="loadDemo" hidden>Explore demo</button>
+        <button data-dialog="privacyDialog" class="quiet"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>Files stay local</button>
+      </div>
+    </div>
+  </dialog>
+  <input id="fileInput" type="file" multiple hidden accept=".json,.html,.htm,.zip,application/json,text/html,application/zip" aria-label="Choose Instagram export files">
+  <dialog id="privacyDialog" aria-labelledby="privacyTitle">
+    <div class="dialog-body">
+      <button class="icon-button close" aria-label="Close privacy settings" data-close><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+      <h2 id="privacyTitle">Privacy &amp; storage</h2>
+      <p>Your export stays in this tab. Reload or close the page to remove the imported lists and contacts.</p>
+      <p>When you check Done on an imported account, this browser saves its username and the current list. These marks carry over across exports. Demo marks disappear on reload.</p>
+      <p>Opening a real profile visits Instagram in a new tab. The dashboard never signs in or changes your account.</p>
+      <div class="dialog-actions">
+        <span id="savedMarks"></span><button id="clearMarks">Clear saved marks</button>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="mixDialog" aria-labelledby="mixDialogTitle">
+    <div class="dialog-body">
+      <button class="icon-button close" aria-label="Close explanation" data-close><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+      <h2 id="mixDialogTitle">Connection mix</h2>
+      <p>Each account appears once across followers and following. Pending requests have their own list.</p>
+      <dl>
+        <dt>Mutuals</dt><dd>You follow each other.</dd>
+        <dt>Don’t follow back</dt><dd>You follow them, but they don’t follow you.</dd>
+        <dt>You don’t follow back</dt><dd>They follow you, but you don’t follow them.</dd>
+      </dl>
+      <p>Choose a segment or its label to review those accounts. Import followers and following from the same export to see the mix.</p>
+      <h3>Follow dates</h3>
+      <p>Bars count records with dates in the six months ending at the latest dated account in the selected list. Choose a month to filter accounts.</p>
+      <p>Undated records are excluded. A zero means there are no known dates in that month. This snapshot can’t show past unfollows.</p>
+    </div>
+  </dialog>
+  <dialog id="profileDialog" aria-labelledby="profileTitle">
+    <button class="icon-button close" aria-label="Close profile" data-close><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    <div id="profileBody"></div>
+  </dialog>
+  <div id="dragOverlay" hidden>Drop files to import</div>
   <div class="toast" role="status" id="toast"></div>
   <script src="./vendor/jszip.min.js"></script>
   <script type="module" src="./app.js"></script>

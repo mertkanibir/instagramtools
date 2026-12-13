@@ -23,9 +23,14 @@ export function uniqueAccounts(accounts) {
   for (const account of accounts) {
     const username = cleanUser(account.username || account.href || account.title || account.value);
     if (username && !result.has(username)) {
+      // Instagram's connection records use Unix seconds. Missing and malformed
+      // values are undated, so an absent date never appears as January 1970.
+      const timestamp = typeof account.timestamp === 'number' || typeof account.timestamp === 'string'
+        ? Number(account.timestamp) : NaN;
       result.set(username, {
         username,
         name: String(account.name || ''),
+        ...(Number.isInteger(timestamp) && timestamp > 0 && timestamp < 253402300800 ? { timestamp } : {}),
         href: `https://www.instagram.com/${encodeURIComponent(username)}/`,
       });
     }
@@ -42,7 +47,7 @@ export function collectJson(data) {
       for (const item of value.string_list_data) {
         if (!item || typeof item !== 'object') continue;
         const username = cleanUser(item.value) || cleanUser(item.href) || cleanUser(value.title || value.name);
-        if (username) found.push({ username, name: value.title || value.name || '' });
+        if (username) found.push({ username, name: value.title || value.name || '', timestamp: item.timestamp });
       }
     }
     if (Array.isArray(value.label_values)) {
@@ -57,7 +62,7 @@ export function collectJson(data) {
     }
     if (value.username) {
       const username = cleanUser(value.username);
-      if (username) found.push({ username, name: value.full_name || value.name || '' });
+      if (username) found.push({ username, name: value.full_name || value.name || '', timestamp: value.timestamp });
     }
     for (const [key, child] of Object.entries(value)) {
       if (!['string_list_data', 'href', 'username'].includes(key)) visit(child);
@@ -186,10 +191,14 @@ export function connectionLists(state) {
   const followers = new Set(state.followers.map(x => x.username));
   const following = new Set(state.following.map(x => x.username));
   const comparable = state.loaded.has('followers') && state.loaded.has('following');
+  const notfollowing = comparable ? state.followers.filter(x => !following.has(x.username)) : [];
   return {
+    all: comparable ? state.following.concat(notfollowing) : state.loaded.has('following') ? state.following : state.followers,
+    mutual: comparable ? state.following.filter(x => followers.has(x.username)) : [],
     notback: comparable ? state.following.filter(x => !followers.has(x.username)) : [],
-    notfollowing: comparable ? state.followers.filter(x => !following.has(x.username)) : [],
+    notfollowing,
     pending: state.pending,
+    followers: state.followers,
     following: state.following,
   };
 }
