@@ -1,38 +1,35 @@
+<p align="center"><img src="dist/assets/mark.svg" width="54" alt="" /></p>
 <h1 align="center">Instagram Tools</h1>
 
+<p align="center">Explore your Instagram export in your browser. Review mutual follows, pending requests and synced contacts without uploading your files.</p>
+
 <p align="center">
-  <a href="https://developer.mozilla.org/en-US/docs/Web/HTML"><img src="https://img.shields.io/badge/HTML5-E34F26?style=plastic&logo=html5&logoColor=white" alt="HTML5" /></a>
-  <a href="https://developer.mozilla.org/en-US/docs/Web/CSS"><img src="https://img.shields.io/badge/CSS3-1572B6?style=plastic&logoColor=white" alt="CSS3" /></a>
-  <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript"><img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=plastic&logo=javascript&logoColor=black" alt="JavaScript" /></a>
+  <a href="#run-locally">Run locally</a> &nbsp; · &nbsp; <a href="#use-your-export">Use your data</a> &nbsp; · &nbsp; <a href="docs/SCREENSHOTS.md">Screenshot gallery</a> &nbsp; · &nbsp; <a href="#privacy-and-storage">Privacy</a>
 </p>
 
 <p align="center">
-  <a href="https://stuk.github.io/jszip/"><img src="https://img.shields.io/badge/JSZip-D4A000?style=plastic&logoColor=white" alt="JSZip" /></a>
-  <a href="https://nodejs.org/"><img src="https://img.shields.io/badge/Node.js%2024-339933?style=plastic&logo=nodedotjs&logoColor=white" alt="Node.js 24" /></a>
-  <a href="https://playwright.dev/"><img src="https://img.shields.io/badge/Playwright-2EAD33?style=plastic&logoColor=white" alt="Playwright" /></a>
+  <a href="docs/preview.png"><img src="docs/preview.png" width="960" alt="Instagram Tools showing the connection mix on desktop and monthly follow dates in dark mode on a phone" /></a>
 </p>
 
-See who follows you back, explore follow dates, review pending requests and search synced contacts in a private dashboard. The app reads JSON, HTML, and ZIP files in your browser. It never asks for your Instagram password or connects to Instagram's API.
-
-Instagram Tools is an independent project with no affiliation with Instagram or Meta.
-
-<p align="center">
-  <a href="docs/screenshots/desktop-connections.png"><img src="docs/screenshots/desktop-connections.png" alt="Connection comparison, using synthetic demo accounts" width="960" /></a>
-</p>
+**Start with the demo.** Select a segment of the [connection chart](docs/screenshots/desktop-connections.png) to filter 1,420 fictional accounts. Switch to **Follow dates** to see which records have timestamps, then choose a month to inspect those accounts.
 
 <details>
-<summary>Explore follow dates, contacts and the mobile dashboard</summary>
+<summary>See the dark grid, follow dates, contacts and mobile views</summary>
 
 <p align="center">
-  <a href="docs/screenshots/desktop-dates.png"><img src="docs/screenshots/desktop-dates.png" alt="Six months of dated records from the sample network" width="960" /></a>
+  <a href="docs/dark-grid.png"><img src="docs/dark-grid.png" width="960" alt="Dark mode with profile cards and review checkboxes" /></a>
 </p>
 
 <p align="center">
-  <a href="docs/screenshots/desktop-contacts.png"><img src="docs/screenshots/desktop-contacts.png" alt="Instagram Tools synced contacts with fictional names and reserved demonstration numbers" width="960" /></a>
+  <a href="docs/screenshots/desktop-dates.png"><img src="docs/screenshots/desktop-dates.png" width="960" alt="Monthly counts for the demo network" /></a>
 </p>
 
 <p align="center">
-  <a href="docs/screenshots/mobile-connections.png"><img src="docs/screenshots/mobile-connections.png" alt="Instagram Tools connection review on mobile" width="390" /></a>
+  <a href="docs/screenshots/desktop-contacts.png"><img src="docs/screenshots/desktop-contacts.png" width="960" alt="Fictional contacts with an alphabetical filter" /></a>
+</p>
+
+<p align="center">
+  <a href="docs/screenshots/mobile-connections.png"><img src="docs/screenshots/mobile-connections.png" width="390" alt="Connection review on a phone" /></a>
 </p>
 
 </details>
@@ -48,7 +45,7 @@ npm start
 
 Open [http://127.0.0.1:5180](http://127.0.0.1:5180). Set `PORT` to change the local port.
 
-**Explore the demo** directly on the opening screen. It contains 1,420 fictional connections, 24 pending requests and 16 contacts. Preview a profile, select a ring segment or switch to **Follow dates** and choose a month. Mark accounts as **Done** and use **Filters** to review what remains.
+The demo also includes 24 pending requests and 16 fictional contacts. Preview a profile, mark it as **Done** and use **Filters** to review what remains.
 
 For a smaller example, open **Import data → Choose files** and select all four JSON files in [`tests/fixtures/`](tests/fixtures/). The sample files have four accounts followed, three followers, two pending requests and four synced contacts.
 
@@ -105,6 +102,8 @@ These lists reflect the downloaded snapshot. The app cannot check live relations
 
 ## Privacy and storage
 
+Instagram Tools is independent of Instagram and Meta. It never asks for your Instagram password or connects to the Instagram API.
+
 The app processes your export in browser memory. It never uploads the selected files. Reloading or closing the page discards imported lists and contacts.
 
 **Done marks for imported accounts persist across reloads.** For each checked account, the app saves the list name and username in local storage under `instagramToolsDone-v1`. Marks belong to the browser and site origin and can carry over between exports on the same device. Uncheck an individual mark or open **Privacy & storage → Clear saved marks** and confirm. Demo marks last only for the current demo session.
@@ -130,6 +129,18 @@ The browser requests the page and bundled assets from the static host. Portraits
 See [architecture and import behavior](docs/ARCHITECTURE.md), [source provenance](docs/PROVENANCE.md), and the [screenshot gallery](docs/SCREENSHOTS.md).
 
 ## Verification
+
+<p align="center">
+  <a href="https://developer.mozilla.org/en-US/docs/Web/HTML"><img src="https://img.shields.io/badge/HTML5-E34F26?style=plastic&logo=html5&logoColor=white" alt="HTML5" /></a>
+  <a href="https://developer.mozilla.org/en-US/docs/Web/CSS"><img src="https://img.shields.io/badge/CSS3-1572B6?style=plastic&logoColor=white" alt="CSS3" /></a>
+  <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript"><img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=plastic&logo=javascript&logoColor=black" alt="JavaScript" /></a>
+</p>
+
+<p align="center">
+  <a href="https://stuk.github.io/jszip/"><img src="https://img.shields.io/badge/JSZip-D4A000?style=plastic&logoColor=white" alt="JSZip" /></a>
+  <a href="https://nodejs.org/"><img src="https://img.shields.io/badge/Node.js%2024-339933?style=plastic&logo=nodedotjs&logoColor=white" alt="Node.js 24" /></a>
+  <a href="https://playwright.dev/"><img src="https://img.shields.io/badge/Playwright-2EAD33?style=plastic&logoColor=white" alt="Playwright" /></a>
+</p>
 
 After `npm ci`, install Chromium and run both the unit and browser suites.
 
