@@ -4,7 +4,7 @@
 <p align="center">Explore your Instagram export in your browser. Review mutual follows, pending requests and synced contacts without uploading your files.</p>
 
 <p align="center">
-  <a href="#run-locally">Run locally</a> &nbsp; · &nbsp; <a href="#use-your-export">Use your data</a> &nbsp; · &nbsp; <a href="docs/SCREENSHOTS.md">Screenshot gallery</a> &nbsp; · &nbsp; <a href="#privacy-and-storage">Privacy</a>
+  <a href="#run-locally">Run locally</a> &nbsp; · &nbsp; <a href="#use-your-export">Use your data</a> &nbsp; · &nbsp; <a href="docs/demo-15s.mp4">15-second demo</a> &nbsp; · &nbsp; <a href="docs/SCREENSHOTS.md">Screenshot gallery</a> &nbsp; · &nbsp; <a href="#privacy-and-storage">Privacy</a>
 </p>
 
 <p align="center">
